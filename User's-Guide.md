@@ -33,21 +33,21 @@
 <a name="key-concepts"></a>
 ## [Key Concepts](#toc)
 
-Before getting into the details of using ParSeq it is worth describing a few terms that will be used frequently.
+Before getting into the details of using ParSeq, it is worth describing a few terms that will be used frequently.
 
-A **[Task](https://static.javadoc.io/com.linkedin.parseq/parseq/3.0.1/com/linkedin/parseq/Task.html)** is a basic unit of work in the ParSeq system that can be executed - In this regard, it is similar to a Java Callable, which is also code that needs to be called to execute, but the difference is that Task's result can be set asynchronously, meaning not synchronized on a particular timing. Tasks can be executed by an Engine (see below). They are not executed by the user directly. Task implements a **[Promise](https://static.javadoc.io/com.linkedin.parseq/parseq/3.0.1/com/linkedin/parseq/promise/Promise.html)** which is like a fully asynchronous Java Future. Tasks can be transformed and composed to produce desired results. A  **Plan** is collection of tasks executed as a consequence of running a root task.
+A **[Task](https://static.javadoc.io/com.linkedin.parseq/parseq/3.0.1/com/linkedin/parseq/Task.html)** is a basic unit of work in the ParSeq system that can be executed. In this regard, it is similar to a Java Callable, which is also code that needs to be called to execute, but the difference is that a Task's result can be set asynchronously, meaning it is not synchronized to a particular timing. Tasks can be executed by an Engine (see below). They are not executed by the user directly. Task implements a **[Promise](https://static.javadoc.io/com.linkedin.parseq/parseq/3.0.1/com/linkedin/parseq/promise/Promise.html)**, which is like a fully asynchronous Java Future. Tasks can be transformed and composed to produce desired results. A **Plan** is a collection of tasks executed as a consequence of running a root task.
 
-An **[Engine](https://static.javadoc.io/com.linkedin.parseq/parseq/3.0.1/com/linkedin/parseq/Engine.html)** is used to run tasks. Normally application has one instance of Engine.
+An **[Engine](https://static.javadoc.io/com.linkedin.parseq/parseq/3.0.1/com/linkedin/parseq/Engine.html)** is used to run tasks. Normally, an application has one instance of Engine.
 
-For users come from other libraries, here is a table that might help to understand concepts in ParSeq.
+For users coming from other libraries, here is a table that might help to understand concepts in ParSeq.
 
-| Concept in ParSeq | Concepts might be related|
+| Concept in ParSeq | Related Concepts |
 | -------- | ----------- |
-| Task | Task is essentially the part of coroutine that will be run atomically in one Plan
-| Promise| Promise and Future are similar concepts. In ParSeq, users can also use CompletableFuture to create a Task.
-| Engine | Engine also similar to event loop, but has one loop per Plan
-| Callable | Callable can be a chunk of blocking or non-blocking code,
-| Task Composition | Similar to `Promise.resolve()` in JavaScript,  Task composition API's are used to replace "callback"-alike API.
+| Task | Task is essentially the part of a coroutine that will be run atomically in one Plan |
+| Promise| Promise and Future are similar concepts. In ParSeq, users can also use CompletableFuture to create a Task. |
+| Engine | Engine is also similar to an event loop, but has one loop per Plan |
+| Callable | Callable can be a chunk of blocking or non-blocking code |
+| Task Composition | Similar to `Promise.resolve()` in JavaScript, Task composition APIs are used to replace "callback"-like APIs. |
 <a name="creating-an-engine"></a>
 ## [Creating an Engine](#toc)
 
